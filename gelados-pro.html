@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embalagens para Gelados e Açaí | Grupo F2G</title>
+    <meta name="description"
+        content="Maximize suas vendas com embalagens premium para sorvetes e açaí. Proteção térmica, design impactante e qualidade industrial Grupo F2G.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Custom Styles for Persuasive Landing Page */
+        .pro-hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('gelados_main.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+
+        .pro-hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .pro-hero p {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            color: #e0e0e0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition-normal);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .benefit-card i {
+            font-size: 3rem;
+            color: var(--color-accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .product-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 6rem;
+        }
+
+        .showcase-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .showcase-image img {
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-box {
+            background: var(--color-bg-alt);
+            padding: 5rem 0;
+            text-align: center;
+            border-radius: 20px;
+            margin: 6rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .product-showcase {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .showcase-image {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header id="header" class="header scrolled">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Logo Grupo F2G" style="height: 40px;">
+            </a>
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="produtos.html" class="nav-link">Produtos</a></li>
+                    <li><a href="seguimento.html" class="nav-link">Segmentos</a></li>
+                    <li><a href="index.html#contato" class="btn-primary-sm">Fale Conosco</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="pro-hero">
+        <div class="container">
+            <h1 class="reveal">Sua marca merece a <br><span class="text-accent">melhor apresentação.</span></h1>
+            <p class="reveal delay-1">Não é apenas uma caixa. É a primeira experiência do seu cliente com o seu produto.
+                Nossas embalagens para gelados combinam proteção térmica extrema com design que vende.</p>
+            <div class="reveal delay-2">
+                <a href="#solucoes" class="btn-primary">Conhecer Soluções <i class="ph ph-arrow-down"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Por que F2G? -->
+    <section id="solucoes" class="section">
+        <div class="container">
+            <div class="section-header center">
+                <h2 class="section-title">Por que as maiores marcas de gelados <br>escolhem o <span
+                        class="text-accent">Grupo F2G?</span></h2>
+                <div class="section-line mx-auto"></div>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card reveal">
+                    <i class="ph ph-thermometer-cold"></i>
+                    <h3>Resistência Térmica</h3>
+                    <p>Desenvolvidas para suportar o armazenamento em câmaras frias sem perder a rigidez ou a qualidade
+                        da impressão.</p>
+                </div>
+                <div class="benefit-card reveal delay-1">
+                    <i class="ph ph-paint-brush-broad"></i>
+                    <h3>Impressão de Alta Fidelidade</h3>
+                    <p>Cores vibrantes que dão "água na boca" e destacam seu produto na vitrine e no delivery.</p>
+                </div>
+                <div class="benefit-card reveal delay-2">
+                    <i class="ph ph-package"></i>
+                    <h3>Estrutura Robusta</h3>
+                    <p>Papel duplex acoplado que garante que o sorvete chegue impecável, sem vazamentos ou amassados.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destaque Produto -->
+    <section class="section bg-alt">
+        <div class="container">
+            <div class="product-showcase">
+                <div class="showcase-image reveal">
+                    <img src="gelados_group.png" alt="Embalagens Premium Gelados">
+                </div>
+                <div class="showcase-content reveal delay-1">
+                    <h2>Embalagens que elevam o ticket médio</h2>
+                    <p class="mb-2">Uma embalagem premium permite que você posicione seu produto em um patamar superior
+                        de mercado. O consumidor percebe o valor antes mesmo de provar.</p>
+                    <ul class="feature-list mb-2">
+                        <li><i class="ph-fill ph-check-circle text-accent"></i> Opções para 2L, 5L e 10L</li>
+                        <li><i class="ph-fill ph-check-circle text-accent"></i> Acabamentos em verniz ou plástico brilho
+                        </li>
+                        <li><i class="ph-fill ph-check-circle text-accent"></i> Prontas para automação industrial</li>
+                    </ul>
+                    <a href="produto-gelados.html" class="btn-primary">Ver Preços e Configurar <i
+                            class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Persuasão Final -->
+    <section class="section">
+        <div class="container">
+            <div class="cta-box reveal">
+                <h2 class="section-title">Pronto para transformar sua entrega?</h2>
+                <p class="section-subtitle mx-auto">Junte-se a centenas de sorveterias e marcas de açaí que confiam na
+                    qualidade F2G.</p>
+                <div class="mt-2">
+                    <a href="produto-gelados.html" class="btn-primary"
+                        style="padding: 1.5rem 3rem; font-size: 1.2rem;">Sim, eu quero ver os preços!</a>
+                </div>
+                <p class="mt-1 text-muted" style="font-size: 0.9rem;">Pedidos a partir de 25 unidades.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Grupo F2G. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

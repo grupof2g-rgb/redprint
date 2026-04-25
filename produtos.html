@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossos Produtos | Grupo F2G</title>
+    <meta name="description"
+        content="Conheça a linha completa de embalagens do Grupo F2G. Soluções personalizadas em offset e flexografia para o seu negócio.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Estilos específicos para a página de produtos */
+        .page-hero {
+            padding-top: 150px;
+            padding-bottom: 80px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .product-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 6rem;
+            padding-bottom: 6rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .product-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .product-row:nth-child(even) .product-image-container {
+            order: 2;
+        }
+
+        .product-image-container {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: var(--color-bg-card);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-details h3 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #111111;
+        }
+
+        .product-details .highlight {
+            color: var(--color-accent);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .product-details p {
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .product-specs {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: 8px;
+            border-left: 3px solid var(--color-accent);
+        }
+
+        .product-specs strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #111111;
+        }
+
+        .product-specs ul {
+            list-style: none;
+        }
+
+        .product-specs li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.3rem;
+            color: var(--color-text-muted);
+        }
+
+        .product-specs li::before {
+            content: "•";
+            color: var(--color-accent);
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        @media (max-width: 992px) {
+            .product-row {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .product-row:nth-child(even) .product-image-container {
+                order: -1;
+            }
+
+            .product-image-container {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header id="header" class="header scrolled">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Logo da Empresa" style="height: 40px; display: block;">
+            </a>
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="index.html#sobre" class="nav-link">Quem Somos</a></li>
+                    <li><a href="index.html#divisoes" class="nav-link">Divisões</a></li>
+                    <li><a href="produtos.html" class="nav-link" style="color: var(--color-accent);">Produtos</a></li>
+                    <li><a href="index.html#contato" class="btn-primary-sm">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-nav-overlay">
+        <div class="close-menu-btn"><i class="ph ph-x"></i></div>
+        <ul class="mobile-nav-list">
+            <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+            <li><a href="index.html#sobre" class="mobile-nav-link">Quem Somos</a></li>
+            <li><a href="index.html#divisoes" class="mobile-nav-link">Divisões</a></li>
+            <li><a href="produtos.html" class="mobile-nav-link text-accent">Produtos</a></li>
+            <li><a href="index.html#contato" class="btn-primary-sm">Fale Conosco</a></li>
+        </ul>
+    </div>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1 class="section-title reveal">Nossos <span class="text-accent">Produtos</span></h1>
+            <p class="section-subtitle reveal delay-1" style="max-width: 700px; margin: 1rem auto 0;">Conheça nossas
+                soluções completas em embalagens de alta performance. Estruturas pensadas para proteger e destacar sua
+                marca.</p>
+        </div>
+    </section>
+
+    <!-- Products List -->
+    <section class="section">
+        <div class="container">
+
+            <!-- Produto 1: Embalagem para gelados -->
+            <div class="product-row reveal">
+                <div class="product-image-container">
+                    <img src="gelados_group.png" alt="Embalagem para gelados">
+                </div>
+                <div class="product-details">
+                    <h3>Caixas para Sorvete e Açaí</h3>
+                    <span class="highlight">A melhor proteção para o seu produto</span>
+                    <p>Nossas embalagens para gelados são fabricadas com materiais de alta resistência, projetadas para
+                        suportar baixas temperaturas e garantir a integridade do produto, além de oferecer uma excelente
+                        apresentação visual da sua marca.</p>
+
+                    <div class="product-specs">
+                        <strong>Disponível nas medidas:</strong>
+                        <ul>
+                            <li>2 litros</li>
+                            <li>5 litros</li>
+                            <li>10 litros</li>
+                        </ul>
+                    </div>
+
+                    <a href="gelados-pro.html" class="btn-primary">Saiba Mais</a>
+                </div>
+            </div>
+
+            <!-- Product 2 Placeholder -->
+            <div class="product-row reveal">
+                <div class="product-image-container">
+                    <!-- Substituir pela imagem do produto futuramente -->
+                    <img src="pizza.png" alt="Embalagem Produto 2">
+                </div>
+                <div class="product-details">
+                    <h3>Embalagens para Pizza</h3>
+                    <span class="highlight">A embalagem perfeita para o seu delivery!</span>
+                    <p>Nossas embalagens térmicas são feitas em papel cartão de alta resistência e podem contar com
+                        acoplamento em micro ondulado. Ideais para armazenar e transportar pizzas mantendo a temperatura
+                        por mais tempo e valorizando a sua marca.</p>
+
+                    <div class="product-specs">
+                        <strong>Disponível nos formatos:</strong>
+                        <ul>
+                            <li>25, 30, 35, 40 e 45 cm</li>
+                            <li>Oitavada, Quadrada e Exagonal</li>
+                            <li>Branca, parda e kraft</li>
+                        </ul>
+                    </div>
+
+                    <a href="produto-pizza.html" class="btn-primary">Saiba Mais</a>
+                </div>
+            </div>
+
+            <!-- Product 3 Placeholder -->
+            <div class="product-row reveal">
+                <div class="product-image-container">
+                    <!-- Substituir pela imagem do produto futuramente -->
+                    <img src="picole_mockup.png" alt="Embalagem Produto 3">
+                </div>
+                <div class="product-details">
+                    <h3>Bobinas para Picolé e Gelatos</h3>
+                    <span class="highlight">Alta produtividade e barreira de proteção</span>
+                    <p>Produzimos bobinas técnicas de alta performance (flowpack) em diversos substratos para garantir a
+                        integridade do seu produto nas mais baixas temperaturas e na vitrine do ponto de venda.</p>
+
+                    <div class="product-specs">
+                        <strong>Opções de Material:</strong>
+                        <ul>
+                            <li>BOPP Transparente</li>
+                            <li>BOPP Pérola (Branco)</li>
+                            <li>BOPP Metalizado (Proteção extra)</li>
+                        </ul>
+                    </div>
+
+                    <a href="produto-bobinas.html" class="btn-primary">Saiba Mais</a>
+                </div>
+            </div>
+
+            <!-- Product 4 Placeholder -->
+            <div class="product-row reveal">
+                <div class="product-image-container">
+                    <!-- Substituir pela imagem do produto futuramente -->
+                    <img src="panificacao2.png" alt="Embalagem Produto 4">
+                </div>
+                <div class="product-details">
+                    <h3>Caixas para Confeitaria e Salgados</h3>
+                    <span class="highlight">Apresentação que dá água na boca</span>
+                    <p>Embalagem desenvolvida em papel cartão triplex ou duplex, ideal para acondicionar salgados, doces
+                        finos, tortas e bolos. Com a opção de visor transparente para encantar o cliente logo no
+                        primeiro olhar.</p>
+
+                    <div class="product-specs">
+                        <strong>Ideal para:</strong>
+                        <ul>
+                            <li>Kit festa e salgadinhos</li>
+                            <li>Bolos e tortas inteiras</li>
+                            <li>Doces finos e bombons</li>
+                        </ul>
+                    </div>
+
+                    <a href="produto-panificacao.html" class="btn-primary">Saiba Mais</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section bg-alt" style="text-align: center;">
+        <div class="container reveal">
+            <h2 class="section-title">Não encontrou o que procurava?</h2>
+            <p class="section-subtitle mx-auto" style="max-width: 600px; margin-bottom: 2rem;">Desenvolvemos projetos e
+                facas especiais sob medida para a sua necessidade. Converse com um de nossos especialistas.</p>
+            <a href="index.html#contato" class="btn-primary">Desenvolver Embalagem Exclusiva</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo" style="margin-bottom: 1rem;">
+                    <img src="logo.png" alt="Logo da Empresa" style="height: 40px;">
+                </div>
+                <p>A gráfica para a sua empresa. Soluções completas em embalagens.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#sobre">Quem Somos</a>
+                <a href="index.html#divisoes">Divisões</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="#">Política de Privacidade</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Grupo F2G. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+	Formato																													
+Formato	Para Caixa de 2 Litros (15x10,5x15cm)		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total									
+Acabamento	Sem Enobrecimento			|R$ 3,88	2000	R$ 7.760,00	|R$ 3,74	3000	R$ 11.220,00	|R$ 3,62	4000	R$ 14.480,00	|R$ 3,39	5000	R$ 16.950,00									
+Acabamento	Plastificação PE Brilho			|R$ 4,21	2000	R$ 8.420,00	|R$ 4,08	3000	R$ 12.240,00	|R$ 3,95	4000	R$ 15.800,00	|R$ 3,72	5000	R$ 18.600,00									
+Acabamento	Verniz Brilho				|R$ 4,21	2000	R$ 8.420,00	|R$ 4,08	3000	R$ 12.240,00	|R$ 3,95	4000	R$ 15.800,00	|R$ 3,72	5000	R$ 18.600,00									
+																														
+	Formato																													
+Formato	Para Caixa de 5 Litros (19,5x13,5x20cm)		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total
+Acabamento	Sem Enobrecimento			|R$ 5,63	1000	R$ 5.630,00	|R$ 5,48	2000	R$ 10.960,00	|R$ 5,33	3000	R$ 15.990,00	|R$ 5,19	4000	R$ 20.760,00	|R$ 4,93	5000	R$ 24.650,00									
+Acabamento	Plastificação PE Brilho			|R$ 6,24	1000	R$ 6.240,00	|R$ 6,07	2000	R$ 12.140,00	|R$ 5,92	3000	R$ 17.760,00	|R$ 5,77	4000	R$ 23.080,00	|R$ 5,50	5000	R$ 27.500,00									
+Acabamento	Verniz Brilho				|R$ 6,24	1000	R$ 6.240,00	|R$ 6,07	2000	R$ 12.140,00	|R$ 5,92	3000	R$ 17.760,00	|R$ 5,77	4000	R$ 23.080,00	|R$ 5,50	5000	R$ 27.500,00									
+																														
+	Formato																													
+Formato	Para Caixa de 10 Litros (23x18x24cm)		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total									
+Acabamento	Sem Enobrecimento			|R$ 7,15	1000	R$ 7.150,00	|R$ 6,97	2000	R$ 13.940,00	|R$ 6,79	3000	R$ 20.370,00	|R$ 6,63	4000	R$ 26.520,00	|R$ 6,47	5000	R$ 32.350,00									
+Acabamento	Plastificação PE Brilho			|R$ 7,84	1000	R$ 7.840,00	|R$ 7,64	2000	R$ 15.280,00	|R$ 7,46	3000	R$ 22.380,00	|R$ 7,29	4000	R$ 29.160,00	|R$ 7,12	5000	R$ 35.600,00									
+Acabamento	Verniz Brilho				|R$ 7,84	1000	R$ 7.840,00	|R$ 7,64	2000	R$ 15.280,00	|R$ 7,46	3000	R$ 22.380,00	|R$ 7,29	4000	R$ 29.160,00	|R$ 7,12	5000	R$ 35.600,00									
+																														
+	Formato																													
+Formato	Para Caixa de 10 Litros (22x16,3x28cm)		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total		|Unitário	Qtdade	Total							
+Acabamento	Sem Enobrecimento			|R$ 7,15	1000	R$ 7.150,00	|R$ 6,97	2000	R$ 13.940,00	|R$ 6,79	3000	R$ 20.370,00	|R$ 6,63	4000	R$ 26.520,00	|R$ 6,47	5000	R$ 32.350,00									
+Acabamento	Plastificação PE Brilho			|R$ 7,84	1000	R$ 7.840,00	|R$ 7,64	2000	R$ 15.280,00	|R$ 7,46	3000	R$ 22.380,00	|R$ 7,29	4000	R$ 29.160,00	|R$ 7,12	5000	R$ 35.600,00									
+Acabamento	Verniz Brilho				|R$ 7,84	1000	R$ 7.840,00	|R$ 7,64	2000	R$ 15.280,00	|R$ 7,46	3000	R$ 22.380,00	|R$ 7,29	4000	R$ 29.160,00	|R$ 7,12	5000	R$ 35.600,00									
+
+

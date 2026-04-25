@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embalagens para Pizza | Grupo F2G</title>
+    <meta name="description" content="Embalagens para pizza de alta resistÃªncia e qualidade tÃ©rmica. Valorize o seu delivery com caixas personalizadas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Estilos Exclusivos para a PÃƒÂ¡gina caixa (Layout Printi EstÃƒÂ¡tico) */
+        .printi-product-hero {
+            padding-top: 150px;
+            padding-bottom: 60px;
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .printi-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            align-items: flex-start;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Gallery Section */
+        .printi-gallery-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .printi-main-image {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .printi-main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .printi-thumbnails {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .printi-thumbnails .thumb {
+            width: calc(33.333% - 0.66rem);
+            aspect-ratio: 4/3;
+            background: #f8f9fa;
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .printi-thumbnails .thumb:hover {
+            border-color: #999;
+        }
+
+        .printi-thumbnails .thumb.active {
+            border-color: #111;
+            border-width: 2px;
+        }
+
+        .printi-thumbnails .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Info Section */
+        .printi-info-col {
+            display: flex;
+            flex-direction: column;
+            padding-top: 1rem;
+        }
+
+        .printi-title {
+            font-size: 2.2rem;
+            color: #111;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .printi-price-block {
+            margin-bottom: 2rem;
+        }
+
+        .printi-qty-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .printi-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .printi-total-price {
+            font-size: 2rem;
+            font-weight: 400;
+            color: #111;
+        }
+
+        .printi-unit-price {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .printi-description {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .printi-read-more {
+            font-size: 0.95rem;
+            color: #111;
+            text-decoration: underline;
+            font-weight: 500;
+            margin-bottom: 2.5rem;
+            display: inline-block;
+        }
+
+        .printi-features {
+            margin-top: 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .features-title {
+            font-size: 0.9rem;
+            color: #666;
+            display: block;
+            margin-bottom: 1.2rem;
+        }
+
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        .features-list li i {
+            font-size: 1.2rem;
+            color: #111;
+        }
+
+        @media (max-width: 992px) {
+            .printi-grid {
+                grid-template-columns: 1fr;
+            }
+            .printi-info-col {
+                padding-top: 0;
+            }
+        }
+
+        /* Config Section Below Hero */
+        .printi-config-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 0;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .printi-section-title {
+            font-size: 1.6rem;
+            color: #111;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            margin-top: 2rem;
+            letter-spacing: -0.5px;
+        }
+
+        .config-group {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .config-group-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.2rem;
+            display: block;
+        }
+
+        .config-group-subtitle {
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .config-options-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .config-option-box {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 1rem;
+            flex: 1;
+            min-width: 150px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .config-option-box:hover {
+            border-color: #999;
+        }
+
+        .config-option-box.selected {
+            border-color: #111;
+            border-width: 2px;
+            padding: calc(1rem - 1px);
+        }
+
+        .config-option-name {
+            font-size: 0.9rem;
+            color: #333;
+            font-weight: 500;
+            display: block;
+            text-align: center;
+        }
+
+        /* Quantities Grid */
+        .qty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .qty-box {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .qty-box:hover {
+            border-color: #999;
+            background-color: #f9f9f9;
+        }
+
+        .qty-amount {
+            font-weight: 600;
+            color: #111;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 0.3rem;
+            gap: 0.5rem;
+        }
+
+        .qty-price {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .qty-badge {
+            background-color: #e6f4ea;
+            color: #1e8e3e;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Printi Config Layout & Sidebar */
+        .printi-config-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 992px) {
+            .printi-config-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .printi-sidebar-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        .sidebar-row.total {
+            margin-top: 1rem;
+            font-weight: 600;
+            color: #111;
+            font-size: 1.1rem;
+            align-items: flex-end;
+        }
+
+        .sidebar-row.total .value {
+            font-size: 1.5rem;
+        }
+
+        .sidebar-link {
+            text-decoration: underline;
+            color: #111;
+            cursor: pointer;
+        }
+
+        .btn-comprar-black {
+            background-color: #111;
+            color: #fff;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: background 0.2s;
+        }
+
+        .btn-comprar-black:hover {
+            background-color: #333;
+        }
+
+        .sidebar-info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.5rem 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .sidebar-info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        .sidebar-info-list li i {
+            font-size: 1.2rem;
+            color: #111;
+            margin-top: 2px;
+        }
+
+        .sidebar-info-list li strong {
+            color: #111;
+        }
+
+        .config-tags {
+            margin-top: 1rem;
+        }
+
+        .config-tags-title {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #111;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .tags-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag-item {
+            background: #f4f4f4;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: #333;
+        }
+
+        /* Recursos / Gabarito */
+        .recursos-box {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            background: #fff;
+        }
+
+        .btn-outline {
+            border: 1px solid #ccc;
+            background: transparent;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 500;
+            color: #333;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #f4f4f4;
+        }
+
+        .alert-box {
+            background-color: #fff8e1;
+            border-left: 4px solid #fbbc04;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.9rem;
+            color: #555;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        /* SEO Texts */
+        .seo-texts-container {
+            max-width: 1100px;
+            margin: 3rem auto;
+            color: #444;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            font-family: 'Inter', sans-serif;
+            padding: 0 1rem;
+        }
+
+        .seo-texts-container h2 {
+            font-size: 1.4rem;
+            color: #111;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .seo-texts-container h3 {
+            font-size: 1.1rem;
+            color: #333;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .seo-texts-container p {
+            margin-bottom: 1rem;
+        }
+
+        .seo-texts-container ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .seo-texts-container li {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header" class="header scrolled">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Logo da Empresa" style="height: 40px; display: block;">
+            </a>
+            <nav class="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="index.html#sobre" class="nav-link">Quem Somos</a></li>
+                    <li><a href="index.html#divisoes" class="nav-link">DivisÃƒÂµes</a></li>
+                    <li><a href="produtos.html" class="nav-link" style="color: var(--color-accent);">Produtos</a></li>
+                    <li><a href="index.html#contato" class="btn-primary-sm">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-nav-overlay">
+        <div class="close-menu-btn"><i class="ph ph-x"></i></div>
+        <ul class="mobile-nav-list">
+            <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+            <li><a href="index.html#sobre" class="mobile-nav-link">Quem Somos</a></li>
+            <li><a href="index.html#divisoes" class="mobile-nav-link">DivisÃƒÂµes</a></li>
+            <li><a href="produtos.html" class="mobile-nav-link text-accent">Produtos</a></li>
+            <li><a href="index.html#contato" class="btn-primary-sm">Fale Conosco</a></li>
+        </ul>
+    </div>
+
+    <!-- Printi Static Layout -->
+    <section class="printi-product-hero">
+        <div class="container">
+            <div class="printi-grid">
+                
+                <!-- Left Column: Gallery -->
+                <div class="printi-gallery-col">
+                    <div class="printi-main-image">
+                        <img id="main-product-img" src="pizza.png" alt="Embalagem para Pizza Personalizada">
+                    </div>
+                    <div class="printi-thumbnails">
+                        <div class="thumb active" onclick="document.getElementById('main-product-img').src=this.querySelector('img').src; document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');">
+                            <img src="pizza.png" alt="Caixas de Pizza Empilhadas">
+                        </div>
+                        <div class="thumb" onclick="document.getElementById('main-product-img').src=this.querySelector('img').src; document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');">
+                            <img src="pizza_open.png" alt="Caixa de Pizza Fechada">
+                        </div>
+                        <div class="thumb" onclick="document.getElementById('main-product-img').src=this.querySelector('img').src; document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('active')); this.classList.add('active');">
+                            <img src="pizza_single.png" alt="Caixa Oitavada">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Info -->
+                <div class="printi-info-col">
+                    <h1 class="printi-title">Embalagem para Pizza<br>Personalizada</h1>
+                    
+                    <div class="printi-price-block">
+                        <p class="printi-qty-label">a partir de 100 unidades</p>
+                        <div class="printi-price-row">
+                            <span class="printi-total-price">R$ 185,00</span>
+                            <span class="printi-unit-price">1,85 / unid.</span>
+                        </div>
+                    </div>
+
+                    <p class="printi-description">
+                        Embalagens tÃ©rmicas em papel cartÃ£o ou acoplado, oitavadas e super firmes, ideais para manter a sua pizza perfeita atÃ© o cliente.
+                    </p>
+
+                    <a href="#especificacoes" class="printi-read-more">Exibir mais</a>
+
+                    <div class="printi-features">
+                        <span class="features-title">CaracterÃ­sticas</span>
+                        <ul class="features-list">
+                            <li><i class="ph ph-check"></i> ConservaÃ§Ã£o tÃ©rmica durante o delivery</li>
+                            <li><i class="ph ph-check"></i> Encaixe rÃ¡pido e fÃ¡cil montagem</li>
+                            <li><i class="ph ph-check"></i> Estrutura super firme (nÃ£o amassa)</li>
+                            <li><i class="ph ph-check"></i> ImpressÃ£o de alta definiÃ§Ã£o na tampa</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ConfiguraÃƒÂ§ÃƒÂ£o Section -->
+    <section style="background-color: #fcfcfc; padding-bottom: 4rem; border-bottom: 1px solid #eee;">
+        <div class="printi-config-container">
+            
+            <h2 class="printi-section-title">ConfiguraÃƒÂ§ÃƒÂ£o</h2>
+
+            <div class="printi-config-layout">
+                <!-- Left Column -->
+                <div class="printi-config-main">
+
+            <!-- Formato -->
+            <div class="config-group">
+                <span class="config-group-title">Formato</span>
+                <span class="config-group-subtitle">Oitavada tradicional para delivery</span>
+                
+                <div class="config-options-row">
+                    <div class="config-option-box">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center; background: #f0f0f0; margin-bottom: 10px; border-radius: 4px;">
+                            <span style="font-size: 0.8rem; color: #888;">[Ícone 25cm]</span>
+                        </div>
+                        <span class="config-option-name">Oitavada 25cm</span>
+                    </div>
+                    <div class="config-option-box">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center; background: #f0f0f0; margin-bottom: 10px; border-radius: 4px;">
+                            <span style="font-size: 0.8rem; color: #888;">[Ícone 30cm]</span>
+                        </div>
+                        <span class="config-option-name">Oitavada 30cm</span>
+                    </div>
+                    <div class="config-option-box selected">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center; background: #f0f0f0; margin-bottom: 10px; border-radius: 4px;">
+                            <span style="font-size: 0.8rem; color: #888;">[Ícone 35cm]</span>
+                        </div>
+                        <span class="config-option-name">Oitavada 35cm</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Papel -->
+            <div class="config-group">
+                <span class="config-group-title">Papel</span>
+                <span class="config-group-subtitle">Estrutura firme e de alta qualidade</span>
+                
+                <div class="config-options-row">
+                    <div class="config-option-box selected" style="max-width: 300px;">
+                        <div style="height: 80px; background: #f0f0f0; margin-bottom: 10px; border-radius: 4px;"></div>
+                        <span class="config-option-name">CartÃƒÂ£o Triplex 300g</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acabamentos -->
+            <div class="config-group">
+                <span class="config-group-title">Acabamento</span>
+                <span class="config-group-subtitle">ProteÃƒÂ§ÃƒÂ£o e realce para sua embalagem</span>
+                
+                <div class="config-options-row">
+                    <div class="config-option-box selected">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center; background: #f0f0f0; margin-bottom: 10px; border-radius: 4px;"><i class="ph ph-prohibit" style="font-size: 2rem; color: #aaa;"></i></div>
+                        <span class="config-option-name">Sem Enobrecimento</span>
+                    </div>
+                    <div class="config-option-box">
+                        <div style="height: 80px; background: #e8f4fd; margin-bottom: 10px; border-radius: 4px;"></div>
+                        <span class="config-option-name">Verniz Brilho (Frente)</span>
+                    </div>
+                    <div class="config-option-box">
+                        <div style="height: 80px; background: #f4f4f4; margin-bottom: 10px; border-radius: 4px;"></div>
+                        <span class="config-option-name">Verniz Fosco (Frente)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extras -->
+            <div class="config-group">
+                <span class="config-group-title">Extras</span>
+                <span class="config-group-subtitle">OpÃƒÂ§ÃƒÂµes adicionais para seu produto</span>
+                
+                <div class="config-options-row">
+                    <div class="config-option-box selected" style="max-width: 250px;">
+                        <div style="height: 80px; display: flex; align-items: center; justify-content: center; background: #f0f0f0; margin-bottom: 10px; border-radius: 4px;"><i class="ph ph-prohibit" style="font-size: 2rem; color: #aaa;"></i></div>
+                        <span class="config-option-name">Sem Extra</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quantidade -->
+            <div class="config-group">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap;">
+                    <div>
+                        <span class="config-group-title">Quantidade</span>
+                        <span class="config-group-subtitle">Escolha o volume ideal para sua necessidade</span>
+                    </div>
+                    <button class="btn-outline" style="margin-top: 0;"><i class="ph ph-pencil-simple"></i> Personalizar</button>
+                </div>
+                
+                <div class="qty-grid">
+                    <div class="qty-box" style="border-color: #111; border-width: 2px; padding: calc(1rem - 1px);">
+                        <span class="qty-amount">25 unidades</span>
+                        <span class="qty-price">R$ 110,46 (R$ 4,42/unid)</span>
+                    </div>
+                    <div class="qty-box">
+                        <span class="qty-amount">50 unidades <span class="qty-badge">-30%</span></span>
+                        <span class="qty-price">R$ 143,60 (R$ 2,87/unid)</span>
+                    </div>
+                    <div class="qty-box">
+                        <span class="qty-amount">100 unidades <span class="qty-badge">-50%</span></span>
+                        <span class="qty-price">R$ 205,30 (R$ 2,05/unid)</span>
+                    </div>
+                    <div class="qty-box">
+                        <span class="qty-amount">250 unidades <span class="qty-badge">-65%</span></span>
+                        <span class="qty-price">R$ 380,00 (R$ 1,52/unid)</span>
+                    </div>
+                    <div class="qty-box">
+                        <span class="qty-amount">500 unidades <span class="qty-badge">-75%</span></span>
+                        <span class="qty-price">R$ 620,00 (R$ 1,24/unid)</span>
+                    </div>
+                    <div class="qty-box">
+                        <span class="qty-amount">1.000 unidades <span class="qty-badge">-82%</span></span>
+                        <span class="qty-price">R$ 890,00 (R$ 0,89/unid)</span>
+                    </div>
+                </div>
+            </div>
+
+            </div><!-- End Left Column -->
+
+            <!-- Right Column: Sidebar -->
+            <div class="printi-config-sidebar">
+                <div class="printi-sidebar-card">
+                    <div class="sidebar-title">Resumo</div>
+                    
+                    <div class="sidebar-row">
+                        <span>Quantidade</span>
+                        <span style="display: flex; align-items: center; gap: 0.5rem;">25 <i class="ph ph-pencil-simple" style="cursor: pointer; background: #f4f4f4; border-radius: 50%; padding: 4px;"></i></span>
+                    </div>
+                    <div class="sidebar-row">
+                        <span>PreÃƒÂ§o por unidade</span>
+                        <span>R$4,42</span>
+                    </div>
+                    <div class="sidebar-row total">
+                        <span>Total</span>
+                        <span class="value">R$110,46</span>
+                    </div>
+                    <div class="sidebar-row" style="margin-top: 0.5rem;">
+                        <span>Estimativa de frete</span>
+                        <span class="sidebar-link">Simular frete</span>
+                    </div>
+
+                    <a href="https://api.whatsapp.com/send?phone=556232113801&text=OlÃƒÂ¡,%20gostaria%20de%20comprar%2025%20unidades%20da%20caixa%20para%20Pote%20de%20pizza%20Personalizado%20(R$%20110,46)." target="_blank" style="text-decoration: none;">
+                        <button class="btn-comprar-black">
+                            <i class="ph ph-shopping-cart"></i> Comprar
+                        </button>
+                    </a>
+
+                    <ul class="sidebar-info-list">
+                        <li>
+                            <i class="ph ph-upload-simple"></i>
+                            <div><strong>Envio da arte.</strong> Ãƒâ€° possÃƒÂ­vel fazer o upload do seu arquivo na prÃƒÂ³xima pÃƒÂ¡gina ou apÃƒÂ³s concluir o pedido.</div>
+                        </li>
+                        <li>
+                            <i class="ph ph-palette"></i>
+                            <div><strong>Designer Printi.</strong> Contrate montagem e ajustes de artes apÃƒÂ³s concluir o seu pedido.</div>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <div><strong>Garantia Printi.</strong> ReimpressÃƒÂ£o grÃƒÂ¡tis em caso de erros.</div>
+                        </li>
+                    </ul>
+
+                    <div class="config-tags">
+                        <span class="config-tags-title">ConfiguraÃƒÂ§ÃƒÂ£o escolhida</span>
+                        <div class="tags-wrapper">
+                            <span class="tag-item">16 Ãƒâ€” 40,8 cm (1L)</span>
+                            <span class="tag-item">Externa</span>
+                            <span class="tag-item">4Ãƒâ€”0 (colorido)</span>
+                            <span class="tag-item">CartÃƒÂ£o Triplex 300g</span>
+                            <span class="tag-item">corte-vinco</span>
+                            <span class="tag-item">Sem Enobrecimento</span>
+                            <span class="tag-item">Sem Extras</span>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- End Right Column -->
+
+            </div><!-- End Config Layout -->
+
+            <h2 class="printi-section-title">Recursos</h2>
+
+            <!-- Recursos -->
+            <div class="recursos-box">
+                <span class="config-group-title" style="font-size: 1.1rem;">Gabaritos</span>
+                <span class="config-group-subtitle" style="margin-bottom: 0;">Baixe nossos gabaritos para criaÃƒÂ§ÃƒÂ£o em Illustrator, Corel ou Photoshop.</span>
+                
+                <button class="btn-outline"><i class="ph ph-download-simple"></i> Baixar gabaritos</button>
+
+                <div class="alert-box">
+                    <i class="ph-fill ph-warning-circle" style="color: #fbbc04; font-size: 1.5rem;"></i>
+                    <div>
+                        <strong>AtenÃƒÂ§ÃƒÂ£o:</strong> NÃƒÂ£o fechamos arquivos em Corel Draw.
+                        <br>Por favor, envie o arquivo exportado em PDF mantendo as diretrizes do gabarito.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Textos de SEO -->
+    <section style="background-color: #fff; padding-bottom: 4rem;">
+        <div class="seo-texts-container">
+            
+            <h2 id="especificacoes" style="scroll-margin-top: 100px;">EspecificaÃƒÂ§ÃƒÂµes do produto</h2>
+            <p><strong>Formato Fechado:</strong> 16 x 51,4 cm</p>
+
+            <p>A Caixa oitavada para pizza ÃƒÂ© perfeita para embalar produtos gelados, agregando valor ÃƒÂ  marca. Ela se ajusta facilmente ao redor do pote e possui travas de encaixe, nÃƒÂ£o exigindo colagem e facilitando a montagem manual.</p>
+
+            <h2>Saiba tudo sobre a Caixa oitavada para pizza da Printi</h2>
+            <p>A Caixa oitavada para pizza ÃƒÂ© uma ÃƒÂ³tima opÃƒÂ§ÃƒÂ£o para personalizar seu produto de forma barata e atrativa. Ela envolve toda a lateral da embalagem, oferecendo um excelente espaÃƒÂ§o para comunicar sua marca, informaÃƒÂ§ÃƒÂµes nutricionais e validade.</p>
+            <p>Seja para vendas no varejo, entregas via delivery ou uso em aÃƒÂ§ÃƒÂµes promocionais, as caixas destacam seu pote nos freezers e dÃƒÂ£o um acabamento muito mais profissional.</p>
+
+            <h2>Diferenciais e benefÃƒÂ­cios da Caixa oitavada para pizza</h2>
+            <p>Seu uso nÃƒÂ£o se resume apenas a potes de pizza. Elas sÃƒÂ£o altamente versÃƒÂ¡teis e podem ser adaptadas para bolos de pote, aÃƒÂ§aÃƒÂ­, doces artesanais, caldos e sopas (conferindo a especificaÃƒÂ§ÃƒÂ£o do material). Dentre os benefÃƒÂ­cios, destacamos:</p>
+            <ul>
+                <li><strong>Custo-benefÃƒÂ­cio:</strong> Muito mais em conta do que personalizar o pote plÃƒÂ¡stico direto na injeÃƒÂ§ÃƒÂ£o.</li>
+                <li><strong>Agilidade:</strong> As caixas jÃƒÂ¡ vÃƒÂ£o vincadas e com travas. Ãƒâ€° sÃƒÂ³ dobrar e encaixar no pote!</li>
+                <li><strong>Sustentabilidade:</strong> Utilizando papel cartÃƒÂ£o certificado, ÃƒÂ© uma opÃƒÂ§ÃƒÂ£o mais amigÃƒÂ¡vel ao meio ambiente.</li>
+                <li><strong>Visual Premium:</strong> Com opÃƒÂ§ÃƒÂµes de verniz, sua embalagem passa confianÃƒÂ§a e higiene para o consumidor.</li>
+            </ul>
+
+            <h2>EspecificaÃƒÂ§ÃƒÂµes TÃƒÂ©cnicas</h2>
+            <p>Abaixo detalhamos todas as opÃƒÂ§ÃƒÂµes que vocÃƒÂª pode escolher para montar a caixa ideal para o seu negÃƒÂ³cio.</p>
+
+            <h3>Materiais disponÃƒÂ­veis</h3>
+            <p>Utilizamos o <strong>CartÃƒÂ£o Triplex 300g</strong>, que possui a parte externa e interna brancas, garantindo excelente fidelidade de cores na impressÃƒÂ£o e resistÃƒÂªncia estrutural para ambientes refrigerados.</p>
+
+            <h3>Acabamentos</h3>
+            <p>VocÃƒÂª pode optar por nÃƒÂ£o adicionar acabamentos extras, mantendo o aspecto natural do papel (Sem Enobrecimento), ou aplicar vernizes para proteÃƒÂ§ÃƒÂ£o e estÃƒÂ©tica:</p>
+            <ul>
+                <li><strong>Verniz Brilho:</strong> DÃƒÂ¡ um aspecto lustroso que destaca cores vivas e protege contra umidade leve.</li>
+                <li><strong>Verniz Fosco:</strong> Oferece um toque aveludado e sofisticado, ideal para linhas de produtos premium ou artesanais.</li>
+            </ul>
+
+            <h3>DimensÃƒÂµes</h3>
+            <p>Oferecemos formatos que abraÃƒÂ§am os tamanhos de potes plÃƒÂ¡sticos mais populares do mercado:</p>
+            <ul>
+                <li>Para Caixa Oitavada 30cm</li>
+                <li>Para Caixa Oitavada 35cm</li>
+            </ul>
+
+            <h2>Onde e como comprar Caixa oitavada para pizza</h2>
+            <p>No Grupo F2G vocÃƒÂª encontra a soluÃƒÂ§ÃƒÂ£o completa. Basta selecionar o tamanho, material, acabamento e a quantidade desejada no configurador. Nossa plataforma calcularÃƒÂ¡ o valor instantaneamente. Depois, ÃƒÂ© sÃƒÂ³ enviar a sua arte e receber as caixas no conforto da sua casa ou empresa.</p>
+        </div>
+    </section>
+
+    <!-- Outros Produtos -->
+    <section class="section" style="background: #f8f9fa;">
+        <div class="container center reveal">
+            <h2 class="section-title">Confira outros <span class="text-accent">produtos</span></h2>
+            <div class="section-line mx-auto"></div>
+            <a href="produtos.html" class="btn-secondary mt-3">Voltar ao CatÃƒÂ¡logo</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <div class="logo" style="margin-bottom: 1rem;">
+                    <img src="logo.png" alt="Logo da Empresa" style="height: 40px;">
+                </div>
+                <p>A grÃƒÂ¡fica para a sua empresa. SoluÃƒÂ§ÃƒÂµes completas em embalagens.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#sobre">Quem Somos</a>
+                <a href="index.html#divisoes">DivisÃƒÂµes</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="#">PolÃƒÂ­tica de Privacidade</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Grupo F2G. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
+
